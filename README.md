@@ -13,7 +13,7 @@ WEBSERVER/
 │   ├── Server.java        # Spawns a new Thread per client on port 8080
 │   └── Client.java        # Spawns 100 concurrent client threads targeting localhost:8080
 └── ThreadPool/
-    └── Server.java        # Fixed thread pool (size 10) server listening on port 8010
+    └── Server.java        # Fixed thread pool (size 10) server listening on port 8080
 ```
 
 ## Implementations
@@ -27,7 +27,7 @@ WEBSERVER/
 - **`Client.java`**: Simulates concurrent load by launching `100` threads, each connecting to `localhost:8080`, sending its local socket address, and printing the response.
 
 ### 3. Thread-Pool Server (`ThreadPool/`)
-- **`Server.java`**: Listens on port `8010` with a `70000 ms` accept timeout and a fixed thread pool (`Executors.newFixedThreadPool(10)`). Incoming connections are submitted to the pool via `threadPool.execute(...)`, avoiding the overhead of creating a new thread per request.
+- **`Server.java`**: Listens on port `8080` with a `70000 ms` accept timeout and a fixed thread pool (`Executors.newFixedThreadPool(10)`). Incoming connections are submitted to the pool via `threadPool.execute(...)`, avoiding the overhead of creating a new thread per request.
 
 ## Prerequisites
 
@@ -70,5 +70,5 @@ javac Server.java
 java Server
 ```
 
-> **Note:** `ThreadPool/Server.java` listens on port `8010`, whereas `SingleThreaded/Client.java` and `MultiThreaded/Client.java` connect to port `8080`. To test `ThreadPool/Server.java` with one of the clients, update the client port to `8010` or connect using a socket/TCP client on port `8010`.
+> **Note:** `ThreadPool/Server.java` listens on port `8080`, whereas `SingleThreaded/Client.java` and `MultiThreaded/Client.java` connect to port `8080`. To test `ThreadPool/Server.java` with one of the clients, update the client port to `8010` or connect using a socket/TCP client on port `8080`.
 
